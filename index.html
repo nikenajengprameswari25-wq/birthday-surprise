@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday, Sayang ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fff6f8;
+            color: #754558;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        h1, h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+        }
+
+        /* HALAMAN PEMBUKA */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(
+                135deg,
+                #fff6f8,
+                #ffe0eb,
+                #fff1f5
+            );
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .small-title {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #bd8096;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 9vw, 68px);
+            color: #b65f7e;
+            margin-bottom: 20px;
+            animation: muncul 1.5s ease;
+        }
+
+        .hero p {
+            max-width: 400px;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #916678;
+        }
+
+        .heart {
+            font-size: 50px;
+            margin: 25px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TOMBOL */
+
+        .button {
+            display: inline-block;
+            background: #c97894;
+            color: white;
+            text-decoration: none;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #a95876;
+            transform: translateY(-3px);
+        }
+
+        /* TOMBOL MUSIK */
+
+        .music-button {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 100;
+            background: #c97894;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px #e5bdca;
+        }
+
+        /* JUDUL BAGIAN */
+
+        .section-title {
+            font-size: 32px;
+            color: #b65f7e;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #a17b8b;
+            max-width: 500px;
+            margin: 0 auto 35px;
+        }
+
+        /* GALERI FOTO */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 9px 9px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px #e9cbd5;
+            transform: rotate(-2deg);
+            transition: 0.4s;
+            animation: muncul 1s ease;
+        }
+
+        .photo-card:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .photo-card:hover {
+            transform: rotate(0) scale(1.04);
+        }
+
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 3px;
+            display: block;
+        }
+
+        .photo-card p {
+            font-family: Georgia, serif;
+            font-size: 14px;
+            margin-top: 12px;
+            color: #a36b81;
+        }
+
+        /* SURAT */
+
+        .letter-section {
+            background: #fde9ef;
+        }
+
+        .letter {
+            max-width: 550px;
+            margin: 30px auto 0;
+            background: #fffafc;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px #e8cbd5;
+            text-align: left;
+            line-height: 1.9;
+            font-size: 15px;
+            animation: muncul 1s ease;
+        }
+
+        .letter h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #b65f7e;
+        }
+
+        .letter p {
+            margin-bottom: 18px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* PENUTUP */
+
+        .ending {
+            background: #fff6f8;
+            padding-bottom: 100px;
+        }
+
+        .ending h2 {
+            font-size: 34px;
+            color: #b65f7e;
+            margin-bottom: 20px;
+        }
+
+        .ending p {
+            max-width: 450px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .footer {
+            padding: 20px;
+            text-align: center;
+            color: #c18b9f;
+            font-size: 12px;
+        }
+
+        /* ANIMASI BUNGA */
+
+        .flower {
+            position: fixed;
+            top: -30px;
+            z-index: 200;
+            pointer-events: none;
+            animation: jatuh linear forwards;
+        }
+
+        @keyframes jatuh {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* TAMPILAN HP */
+
+        @media (max-width: 480px) {
+            section {
+                padding: 55px 18px;
+            }
+
+            .gallery {
+                gap: 12px;
+            }
+
+            .photo-card {
+                padding: 7px 7px 15px;
+            }
+
+            .photo-card p {
+                font-size: 12px;
+            }
+
+            .letter {
+                padding: 25px 20px;
+                font-size: 14px;
+            }
+
+            .music-button {
+                top: 12px;
+                right: 12px;
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOMBOL MUSIK -->
+
+    <button class="music-button" onclick="putarMusik()">
+        ♫ Putar Musik
+    </button>
+
+   <audio id="musik" controls loop>
+    <source src="musik/Lagu.mp3" type="audio/mpeg">
+</audio>
+
+
+    <!-- HALAMAN PEMBUKA -->
+
+    <section class="hero">
+
+        <div class="small-title">
+            A LITTLE SURPRISE FOR YOU
+        </div>
+
+        <h1>Happy Birthday,<br>Sayangku ❤️</h1>
+
+        <p>
+            Hari ini adalah hari spesial seseorang
+            yang selalu punya tempat istimewa di hatiku.
+        </p>
+
+        <div class="heart">♡</div>
+
+        <p>
+            Aku punya sedikit kejutan untuk kamu.
+            Semoga bisa bikin kamu tersenyum hari ini.
+        </p>
+
+        <a href="#kenangan" class="button">
+            Buka hadiah kecilku
+        </a>
+
+    </section>
+
+
+    <!-- GALERI 20 FOTO -->
+
+    <section id="kenangan">
+
+        <h2 class="section-title">
+            Our Little Memories
+        </h2>
+
+        <p class="subtitle">
+            Beberapa potongan cerita yang pernah
+            membuat hari-hariku terasa lebih indah.
+        </p>
+
+        <div class="gallery" id="galeri"></div>
+
+    </section>
+
+
+    <!-- SURAT ULANG TAHUN -->
+
+    <section class="letter-section">
+
+        <h2 class="section-title">
+            A Letter For You
+        </h2>
+
+        <p class="subtitle">
+            Ada sesuatu yang ingin aku sampaikan
+            khusus untuk hari ulang tahunmu.
+        </p>
+
+        <button class="button" onclick="bukaSurat()">
+            Buka suratnya 💌
+        </button>
+
+        <div class="letter hidden" id="surat">
+
+            <h2>Untuk Sayangku ♡</h2>
+
+            <p>
+                Happy birthday, cintaku.
+                Selamat bertambah usia, ya.
+                Semoga di umur yang baru ini,
+                kamu selalu diberikan kesehatan,
+                kebahagiaan, dan segala hal baik
+                yang selama ini kamu harapkan.
+            </p>
+
+            <p>
+                Aku senang banget bisa mengenal kamu
+                dan menjadi bagian dari cerita hidupmu.
+                Terima kasih sudah hadir dengan segala
+                hal sederhana yang selalu berhasil
+                membuat hari-hariku terasa lebih indah.
+            </p>
+
+            <p>
+                Aku suka cara kamu tersenyum,
+                cara kamu bercerita tentang harimu,
+                dan hal-hal kecil tentang kamu
+                yang selalu berhasil membuatku tersenyum.
+            </p>
+
+            <p>
+                Semoga semua impianmu bisa tercapai,
+                langkahmu selalu dimudahkan,
+                dan kamu selalu dikelilingi
+                orang-orang yang menyayangimu.
+            </p>
+
+            <p>
+                Semoga kita bisa terus menciptakan
+                banyak kenangan indah bersama,
+                tertawa bersama, dan merayakan
+                banyak hari spesial lainnya.
+            </p>
+
+            <p>
+                Sekali lagi, selamat ulang tahun,
+                manusia kesayanganku.
+                Aku sayang kamu, selalu. ❤️
+            </p>
+
+            <p style="text-align:right;">
+                With all my love,<br>
+                Your favorite person ♡
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HALAMAN PENUTUP -->
+
+    <section class="ending">
+
+        <div class="heart">🌷</div>
+
+        <h2>One More Thing, Love</h2>
+
+        <p>
+            Semoga hari ulang tahunmu dipenuhi
+            senyum, tawa, dan hal-hal yang kamu suka.
+            Aku berharap bisa terus melihat
+            senyum manismu di hari-hari berikutnya.
+        </p>
+
+        <button class="button" onclick="kejutan()">
+            Satu hadiah lagi ♡
+        </button>
+
+        <p id="pesanAkhir" class="hidden" style="margin-top:30px;">
+            Semoga semua hal baik menemukanmu.
+            Bahagia selalu, ya. ❤️
+        </p>
+
+    </section>
+
+
+    <div class="footer">
+        Made with love ♡
+    </div>
+
+
+    <script>
+
+        // DAFTAR 20 FOTO
+
+        const foto = [
+            "foto 1.jpg",
+            "foto 2.jpg",
+            "foto 3.jpg",
+            "foto 4.jpg",
+            "foto 5.jpg",
+            "foto 6.jpg",
+            "foto 7.jpg",
+            "foto 8.jpg",
+            "foto 9.jpg",
+            "foto 10.jpg",
+            "foto 11.jpg",
+            "foto 12.jpg",
+            "foto 13.jpg",
+            "foto 14.jpg",
+            "foto 15.jpg",
+            "foto 16.jpg",
+            "foto 17.jpg",
+            "foto 18.jpg",
+            "foto 19.jpg",
+            "foto 20.jpg"
+        ];
+
+        // MENAMPILKAN FOTO
+
+        const galeri = document.getElementById("galeri");
+
+        foto.forEach((namaFoto, index) => {
+
+            const kartu = document.createElement("div");
+
+            kartu.className = "photo-card";
+
+            kartu.innerHTML = `
+                <img
+                    src="foto/${namaFoto}"
+                    alt="Kenangan ${index + 1}"
+                    loading="lazy"
+                >
+
+                <p>Kenangan manis ke-${index + 1} ♡</p>
+            `;
+
+            galeri.appendChild(kartu);
+
+        });
+
+
+        // MUSIK
+
+        let musikSedangDiputar = false;
+
+        async function putarMusik() {
+
+            const musik = document.getElementById("musik");
+            const tombol = document.querySelector(".music-button");
+
+            if (!musikSedangDiputar) {
+
+                try {
+
+                    await musik.play();
+
+                    musikSedangDiputar = true;
+                    tombol.innerHTML = "♫ Jeda Musik";
+
+                } catch (error) {
+
+                    alert(
+                        "Musik belum bisa diputar. Pastikan file musik sudah dimasukkan."
+                    );
+
+                }
+
+            } else {
+
+                musik.pause();
+
+                musikSedangDiputar = false;
+                tombol.innerHTML = "♫ Putar Musik";
+
+            }
+
+        }
+
+
+        // MEMBUKA SURAT
+
+        function bukaSurat() {
+
+            const surat = document.getElementById("surat");
+
+            surat.classList.toggle("hidden");
+
+            if (!surat.classList.contains("hidden")) {
+
+                surat.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+        }
+
+
+        // ANIMASI BUNGA
+
+        function kejutan() {
+
+            document.getElementById("pesanAkhir")
+                .classList.remove("hidden");
+
+            for (let i = 0; i < 30; i++) {
+
+                const bunga = document.createElement("div");
+
+                bunga.className = "flower";
+
+                bunga.innerHTML = [
+                    "🌸", "💗", "🌷", "♡"
+                ][Math.floor(Math.random() * 4)];
+
+                bunga.style.left = Math.random() * 100 + "vw";
+
+                bunga.style.animationDuration =
+                    (3 + Math.random() * 4) + "s";
+
+                bunga.style.fontSize =
+                    (15 + Math.random() * 20) + "px";
+
+                document.body.appendChild(bunga);
+
+                setTimeout(() => {
+                    bunga.remove();
+                }, 7000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
