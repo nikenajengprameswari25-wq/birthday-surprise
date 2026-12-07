@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Happy Birthday, Sayang ❤️</title>
 
     <style>
@@ -34,8 +34,6 @@
             font-weight: normal;
         }
 
-        /* HALAMAN PEMBUKA */
-
         .hero {
             min-height: 100vh;
             display: flex;
@@ -43,10 +41,7 @@
             justify-content: center;
             align-items: center;
             background: linear-gradient(
-                135deg,
-                #fff6f8,
-                #ffe0eb,
-                #fff1f5
+                135deg, #fff6f8, #ffe0eb, #fff1f5
             );
             padding: 30px 20px;
             position: relative;
@@ -81,13 +76,8 @@
         }
 
         @keyframes heartbeat {
-            0%, 100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.15);
-            }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
         }
 
         @keyframes muncul {
@@ -95,14 +85,11 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
-
-        /* TOMBOL */
 
         .button {
             display: inline-block;
@@ -138,8 +125,6 @@
             cursor: pointer;
             box-shadow: 0 4px 15px #e5bdca;
         }
-
-        /* JUDUL BAGIAN */
 
         .section-title {
             font-size: 32px;
@@ -317,10 +302,12 @@
         ♫ Putar Musik
     </button>
 
-   <audio id="musik" controls loop>
-    <source src="musik/Lagu.mp3" type="audio/mpeg">
-</audio>
+    <!-- MUSIK UNTUK HP DAN LAPTOP -->
 
+    <audio id="musik" loop preload="none">
+        <source src="musik/Lagu.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar audio.
+    </audio>
 
     <!-- HALAMAN PEMBUKA -->
 
@@ -350,7 +337,6 @@
 
     </section>
 
-
     <!-- GALERI 20 FOTO -->
 
     <section id="kenangan">
@@ -367,7 +353,6 @@
         <div class="gallery" id="galeri"></div>
 
     </section>
-
 
     <!-- SURAT ULANG TAHUN -->
 
@@ -443,7 +428,6 @@
 
     </section>
 
-
     <!-- HALAMAN PENUTUP -->
 
     <section class="ending">
@@ -470,11 +454,9 @@
 
     </section>
 
-
     <div class="footer">
         Made with love ♡
     </div>
-
 
     <script>
 
@@ -527,29 +509,29 @@
 
         });
 
+        // MUSIK: tombol harus ditekan agar bisa diputar di HP
 
-        // MUSIK
-
-        let musikSedangDiputar = false;
+        const musik = document.getElementById("musik");
+        const tombolMusik = document.querySelector(".music-button");
 
         async function putarMusik() {
 
-            const musik = document.getElementById("musik");
-            const tombol = document.querySelector(".music-button");
+            if (!musik || !tombolMusik) return;
 
-            if (!musikSedangDiputar) {
+            if (musik.paused) {
 
                 try {
 
                     await musik.play();
 
-                    musikSedangDiputar = true;
-                    tombol.innerHTML = "♫ Jeda Musik";
+                    tombolMusik.textContent = "♫ Jeda Musik";
 
                 } catch (error) {
 
+                    console.error("Musik gagal diputar:", error);
+
                     alert(
-                        "Musik belum bisa diputar. Pastikan file musik sudah dimasukkan."
+                        "Musik belum bisa diputar. Periksa apakah file musik/Lagu.mp3 sudah di-upload ke GitHub dan nama folder/file sama persis."
                     );
 
                 }
@@ -558,13 +540,23 @@
 
                 musik.pause();
 
-                musikSedangDiputar = false;
-                tombol.innerHTML = "♫ Putar Musik";
+                tombolMusik.textContent = "♫ Putar Musik";
 
             }
 
         }
 
+        musik.addEventListener("play", () => {
+            tombolMusik.textContent = "♫ Jeda Musik";
+        });
+
+        musik.addEventListener("pause", () => {
+            tombolMusik.textContent = "♫ Putar Musik";
+        });
+
+        musik.addEventListener("ended", () => {
+            tombolMusik.textContent = "♫ Putar Musik";
+        });
 
         // MEMBUKA SURAT
 
@@ -584,7 +576,6 @@
             }
 
         }
-
 
         // ANIMASI BUNGA
 
